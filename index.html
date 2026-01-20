@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F2 - Unit 6: Survival English ⛺</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Sarabun:wght@400;600&family=Black+Ops+One&display=swap');
+        
+        :root {
+            /* Theme: Survival Camp */
+            --bg-body: #1b261b; /* Dark Forest */
+            --bg-card: #2e3b2e; /* Camo Green */
+            --text-main: #e8f5e9;
+            --accent: #ff6f00; /* Safety Orange */
+            --highlight: #ffd700; /* Signal Yellow */
+            --btn-color: #388e3c; /* Army Green */
+            --danger: #d32f2f;
+            --disabled: #555;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            background-color: var(--bg-body); 
+            margin: 0; padding: 20px; 
+            color: var(--text-main); 
+            min-height: 100vh; 
+            display: flex; justify-content: center; align-items: center; 
+            background-image: repeating-linear-gradient(45deg, #222d22 25%, transparent 25%, transparent 75%, #222d22 75%, #222d22), repeating-linear-gradient(45deg, #222d22 25%, var(--bg-body) 25%, var(--bg-body) 75%, #222d22 75%, #222d22);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+        
+        /* Container */
+        .container { 
+            width: 100%; max-width: 800px; 
+            background: #263238; 
+            border-radius: 10px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            overflow: hidden; display: flex; flex-direction: column; 
+            height: 90vh; 
+            position: relative; 
+            border: 2px solid #455a64;
+        }
+        
+        /* Header */
+        .top-bar { 
+            padding: 15px 30px; 
+            background: #102027; 
+            border-bottom: 4px solid var(--accent); 
+            display: flex; justify-content: space-between; align-items: center; 
+            flex-shrink: 0; 
+        }
+        .app-title { font-family: 'Black Ops One', cursive; font-size: 1.5em; letter-spacing: 2px; color: var(--accent); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .user-badge { font-size: 0.8em; background: #37474f; color: var(--highlight); padding: 5px 15px; border-radius: 4px; font-family: 'Chakra Petch', sans-serif; border: 1px solid var(--highlight); }
+
+        /* Progress Bar */
+        .progress-container { width: 100%; height: 6px; background: #102027; flex-shrink: 0; }
+        .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+
+        /* Content Area */
+        .content-area { 
+            flex: 1; 
+            overflow-y: auto; 
+            padding: 30px; 
+            background: #263238;
+            position: relative;
+        }
+
+        /* Screens */
+        .screen { display: none; flex-direction: column; align-items: center; animation: fadeIn 0.5s ease-out; width: 100%; padding-bottom: 20px; }
+        .screen.active { display: flex; }
+
+        /* Footer */
+        .footer-bar { 
+            padding: 15px 30px; 
+            background: #102027; 
+            border-top: 1px solid #37474f; 
+            display: flex; justify-content: space-between; align-items: center; 
+            flex-shrink: 0; 
+        }
+
+        /* Typography */
+        h2 { 
+            color: var(--highlight); 
+            text-align: center; margin-bottom: 25px; 
+            font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.8em; 
+            text-transform: uppercase; letter-spacing: 1px;
+            border-bottom: 2px solid var(--btn-color); display: inline-block; padding-bottom: 5px;
+        }
+        p { margin-bottom: 20px; font-size: 1.15em; line-height: 1.7; color: #cfd8dc; }
+        .highlight { color: var(--accent); font-weight: bold; }
+        
+        /* Survival Kit Card */
+        .kit-card { 
+            background: #37474f; 
+            border-left: 5px solid var(--accent); 
+            padding: 20px; border-radius: 4px; width: 100%; margin-bottom: 20px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .kit-title { font-family: 'Black Ops One'; color: var(--accent); font-size: 1.2em; display: block; margin-bottom: 10px; }
+        .example-text { color: var(--highlight); font-style: italic; background: rgba(0,0,0,0.2); padding: 5px 10px; border-radius: 4px; display: block; margin-top: 5px; }
+
+        /* SOS Match Game */
+        .match-container { width: 100%; display: grid; gap: 10px; }
+        .match-item { background: #455a64; padding: 15px; border-radius: 5px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+        .match-item:hover { border-color: var(--highlight); background: #546e7a; }
+        .match-item.selected { border-color: var(--accent); background: #37474f; }
+
+        /* Role Play Game (The Interrupter) */
+        .teacher-box { 
+            width: 100%; background: #eceff1; color: #263238; padding: 20px; 
+            border-radius: 10px; text-align: center; font-size: 1.3em; margin-bottom: 20px;
+            border: 4px solid #b0bec5; position: relative;
+        }
+        .teacher-box::after { content: '👩‍🏫 Teacher'; position: absolute; top: -15px; left: 20px; background: var(--accent); color: white; padding: 2px 10px; font-size: 0.7em; border-radius: 10px; font-weight: bold; }
+        
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .action-btn { 
+            background: #2e3b2e; border: 1px solid var(--btn-color); color: #fff; padding: 15px; 
+            border-radius: 8px; cursor: pointer; text-align: center; font-size: 1em; transition: 0.2s;
+        }
+        .action-btn:hover { background: var(--btn-color); transform: translateY(-2px); }
+
+        /* Quiz Options */
+        .quiz-option { width: 100%; padding: 15px 20px; text-align: left; background: #37474f; border: 1px solid #455a64; border-radius: 5px; margin-bottom: 12px; cursor: pointer; transition: 0.2s; font-family: 'Sarabun', sans-serif; font-size: 1.1em; color: #eceff1; }
+        .quiz-option:hover { border-color: var(--highlight); background: #455a64; }
+        .quiz-option.selected { border-color: var(--accent); background: #546e7a; font-weight: bold; box-shadow: 0 0 10px rgba(255, 111, 0, 0.3); }
+        .quiz-option.locked { pointer-events: none; opacity: 0.6; }
+
+        /* Buttons */
+        .btn { padding: 12px 30px; border: none; border-radius: 50px; font-size: 1.1em; font-weight: bold; cursor: pointer; font-family: 'Chakra Petch', sans-serif; transition: 0.2s; letter-spacing: 1px; text-transform: uppercase; }
+        .btn-next { background: var(--accent); color: white; min-width: 140px; box-shadow: 0 4px 0 #e65100; }
+        .btn-next:active { transform: translateY(4px); box-shadow: none; }
+        .btn-next:disabled { background: var(--disabled); color: #aaa; cursor: not-allowed; box-shadow: none; transform: none; opacity: 0.7; }
+        
+        .btn-back { border: 1px solid #546e7a; background: transparent; color: #b0bec5; }
+        .btn-back:hover { background: #37474f; color: #fff; }
+
+        /* Inputs */
+        input[type="number"] { padding: 15px; font-size: 1.5em; width: 100%; text-align: center; border: 2px dashed var(--accent); border-radius: 10px; margin: 25px 0; outline: none; background: #263238; color: var(--accent); font-family: 'Black Ops One', cursive; letter-spacing: 2px; }
+
+        /* Certificate */
+        .cert-card { border: 4px double var(--highlight); padding: 40px 20px; margin-top: 10px; position: relative; background: #1b261b; width: 100%; text-align: center; overflow: hidden; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
+        .wm-item { margin: 40px; font-weight: bold; font-size: 18px; white-space: nowrap; color: rgba(255,255,255,0.05); }
+        .stamp { border: 3px solid var(--success); color: var(--success); display: inline-block; padding: 10px 20px; font-family: 'Black Ops One'; font-size: 2em; letter-spacing: 2px; transform: rotate(-10deg); margin-top: 20px; opacity: 0.9; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <div class="app-title">⛺ Survival Camp</div>
+        <div id="userDisplay" class="user-badge">Cadet</div>
+    </div>
+    <div class="progress-container"><div id="progressBar" class="progress-bar"></div></div>
+
+    <div class="content-area">
+        
+        <div id="screen-login" class="screen active" style="display:flex;">
+            <div style="text-align: center; margin: auto; width: 100%;">
+                <div style="font-size: 6em; margin-bottom: 20px;">🆘</div>
+                <h1 style="color:var(--text-main); margin:0; font-family:'Chakra Petch';">ENGLISH FOR FUTURE 2</h1>
+                <p style="color:var(--accent); margin-top:5px; font-size:1.3em;">Unit 6: Asking for Clarification</p>
+                <div style="border-top:1px solid #546e7a; width:50%; margin: 30px auto;"></div>
+                
+                <p>Enter your Cadet ID to join the camp:</p>
+                <input type="number" id="inputID" placeholder="_ _ _ _ _" onkeypress="if(event.key === 'Enter') checkLogin()">
+                <br>
+                <button class="btn btn-next" onclick="checkLogin()" style="width: auto; padding: 15px 40px;">Join Camp</button>
+                <div style="margin-top: 40px; cursor: pointer; color: #546e7a; font-size: 0.8em;" onclick="adminReset()">[ Reset System ]</div>
+            </div>
+        </div>
+
+        <div id="screen-lesson" class="screen">
+            <div id="lesson-content" style="width: 100%;"></div>
+        </div>
+
+        <div id="screen-result" class="screen"></div>
+    </div>
+
+    <div class="footer-bar" id="footerBar" style="display:none;">
+        <button id="backBtn" class="btn btn-back" onclick="prevSlide()">❮ Back</button>
+        <button id="nextBtn" class="btn btn-next" onclick="nextSlide()" disabled>Reading...</button>
+    </div>
+</div>
+
+<script>
+    // --- DATABASE ---
+    const students = {
+        "012345": { name: "คุณครูศรุตา จันทเกตุ", class: "Teacher", no: 99 },
+        "11456": { name: "นายวุฒิชัย ปาสา", class: "ม.6/3", no: 1 }, "11478": { name: "นายเจษฎา นุขุนทด", class: "ม.6/3", no: 2 }, "11490": { name: "นายสิรวิชญ์ คณาญาติ", class: "ม.6/3", no: 3 }, "11513": { name: "นายธนวัฒน์ ตรวจนอก", class: "ม.6/3", no: 4 }, "11516": { name: "นายปรเวช ประหูศรี", class: "ม.6/3", no: 5 }, "11519": { name: "นายรัฐพงศ์ พรมประดิษฐ์", class: "ม.6/3", no: 6 }, "11520": { name: "นายวารสาร สายศร", class: "ม.6/3", no: 7 }, "11574": { name: "นายกนกนันธ์ อำคาหล้า", class: "ม.6/3", no: 8 }, "11575": { name: "นายกฤษฎา แกมจินดา", class: "ม.6/3", no: 9 }, "11578": { name: "นายณัฐพล ปุราถาเน", class: "ม.6/3", no: 10 }, "11588": { name: "นายภาสิต พงศกุล", class: "ม.6/3", no: 11 }, "11918": { name: "นายคชาพล ครองยุติ", class: "ม.6/3", no: 12 }, "12471": { name: "นายเขมินทร์ หลาบหนองแสง", class: "ม.6/3", no: 13 }, "12472": { name: "นายณัฐวัฒน์ ด่านมณี", class: "ม.6/3", no: 14 }, "12775": { name: "นายสมเจตน์ พุทธสังข์", class: "ม.6/3", no: 16 }, "11493": { name: "นางสาวแก้วมณี ฉัตรแสนทวีสุข", class: "ม.6/3", no: 17 }, "11499": { name: "นางสาวพัชรพร ดารักษ์", class: "ม.6/3", no: 18 }, "11501": { name: "นางสาวเพ็ญพิชชา สีทอง", class: "ม.6/3", no: 19 }, "11533": { name: "นางสาวยุพารัตน์ สีแดง", class: "ม.6/3", no: 20 }, "11596": { name: "นางสาวทิพวรรณ บุญคุ่ย", class: "ม.6/3", no: 21 }, "11628": { name: "นางสาวกมลเนตร ฤทธิเดช", class: "ม.6/3", no: 22 }, "11632": { name: "นางสาวทิพรัตน์ ร่มรื่น", class: "ม.6/3", no: 23 }, "12473": { name: "นางสาวชนาภา นาชัยภูมิ", class: "ม.6/3", no: 24 }, "12474": { name: "นางสาวณัฐวิภา จันสำรวม", class: "ม.6/3", no: 25 }, "12476": { name: "นางสาววรัญญามะลิซ้อน", class: "ม.6/3", no: 26 },
+        "11484": { name: "นายธีรติ ประหูศรี", class: "ม.6/4", no: 1 }, "11518": { name: "นายภูมิพัฒณ์ สีนวล", class: "ม.6/4", no: 2 }, "11523": { name: "นายอนันต์ชัย พันชำนาญ", class: "ม.6/4", no: 3 }, "11582": { name: "นายนิคม ตราผักแว่น", class: "ม.6/4", no: 4 }, "11618": { name: "นายพีรพัฒน์ ไก่แก้ว", class: "ม.6/4", no: 5 }, "11624": { name: "นายอธิชา พลจอหอ", class: "ม.6/4", no: 6 }, "11674": { name: "นายรัตภูมิ แก่งกระโทก", class: "ม.6/4", no: 7 }, "11957": { name: "นายนิพิฐพนท์ ดาศรี", class: "ม.6/4", no: 8 }, "12228": { name: "นายภูริพัทธ์ เปี่ยมเจริญ", class: "ม.6/4", no: 9 }, "12479": { name: "นายทิฐินันท์ จาดนอก", class: "ม.6/4", no: 10 }, "12480": { name: "นายสุทธินนท์ สุทธิเดช", class: "ม.6/4", no: 11 }, "11465": { name: "นางสาวภัทรภรณ์ นาควัน", class: "ม.6/4", no: 12 }, "11505": { name: "นางสาววิยะฎา อุตรี", class: "ม.6/4", no: 13 }, "11538": { name: "นางสาววีระตา สืบสุนทร", class: "ม.6/4", no: 14 }, "11567": { name: "นางสาวสลิลทิพย์ เจริญดง", class: "ม.6/4", no: 15 }, "11568": { name: "นางสาวสุชาดา อนันต์นิล", class: "ม.6/4", no: 16 }, "11569": { name: "นางสาวสุพิชฌาย์ กำเหนิด", class: "ม.6/4", no: 17 }, "11593": { name: "นางสาวกมลรัตน์ พืชนะผล", class: "ม.6/4", no: 18 }, "11604": { name: "นางสาวอรวินท์ สุดสังข์", class: "ม.6/4", no: 19 }, "11671": { name: "นางสาวอิมวา แสนขวา", class: "ม.6/4", no: 20 }, "11949": { name: "นางสาวภัทรณนิดา กุลชัย", class: "ม.6/4", no: 21 }, "12481": { name: "นางสาวรุ้งลาวัลย์ สายสังข์", class: "ม.6/4", no: 22 }, "12488": { name: "นางสาวธัญรัตน์ แตงรอด", class: "ม.6/4", no: 23 }, "12778": { name: "นางสาวอภิญญา งามสม", class: "ม.6/4", no: 24 }
+    };
+
+    let currentUser = null;
+    let slideIndex = 0;
+    let quizScore = 0;
+    let navTimer = null;
+
+    // --- QUESTION POOL (25 Items) ---
+    const questionPool = [
+        { q: "ถ้าไม่เข้าใจสิ่งที่ครูพูด ควรทำอย่างไร?", choices: ["นั่งเงียบๆ เดี๋ยวก็เข้าใจเอง", "ถามเพื่อนตอนสอบ", "ยกมือถามทันที"], ans: "ยกมือถามทันที" },
+        { q: "ประโยค 'Sorry, I don't get it.' แปลว่าอะไร?", choices: ["ขอโทษครับ ผมรับไม่ได้", "ขอโทษครับ ผมไม่เข้าใจ", "ขอโทษครับ ผมไม่ได้เอามา"], ans: "ขอโทษครับ ผมไม่เข้าใจ" },
+        { q: "ถ้าฟังครูไม่ทัน ควรพูดว่า?", choices: ["Can you repeat that, please?", "Can you stop talking?", "I am sleeping."], ans: "Can you repeat that, please?" },
+        { q: "ถ้าครูพูดเร็วเกินไป ควรขอร้องว่า?", choices: ["Speak faster, please.", "Can you speak more slowly, please?", "Shut up, please."], ans: "Can you speak more slowly, please?" },
+        { q: "ถ้าไม่รู้ความหมายของคำว่า 'Deadline' ควรประโยคใด?", choices: ["What is a Deadline?", "What does 'Deadline' mean?", "Deadline is what?"], ans: "What does 'Deadline' mean?" },
+        { q: "อยากรู้ว่า 'assignment' สะกดยังไง ต้องถามว่า?", choices: ["How do you spell 'assignment'?", "Write 'assignment' please.", "Spell it!"], ans: "How do you spell 'assignment'?" },
+        { q: "ประโยค Survival English มีไว้เพื่ออะไร?", choices: ["เพื่อเอาตัวรอดในการสอบ", "เพื่อขอความช่วยเหลือเมื่อไม่เข้าใจ", "เพื่อโชว์ว่าเก่งภาษาอังกฤษ"], ans: "เพื่อขอความช่วยเหลือเมื่อไม่เข้าใจ" },
+        { q: "คำว่า 'Clarification' แปลว่าอะไร?", choices: ["การขอความกระจ่าง/คำอธิบาย", "การโต้เถียง", "การยกเลิก"], ans: "การขอความกระจ่าง/คำอธิบาย" },
+        { q: "ถ้าเพื่อนถามว่า 'How do you say ส้มตำ in English?' เขาต้องการอะไร?", choices: ["อยากกินส้มตำ", "อยากรู้ศัพท์ภาษาอังกฤษของส้มตำ", "อยากรู้วิธีทำส้มตำ"], ans: "อยากรู้ศัพท์ภาษาอังกฤษของส้มตำ" },
+        { q: "ข้อใด *ไม่สุภาพ* เมื่อต้องการให้ครูพูดซ้ำ?", choices: ["Say again!", "Could you repeat that?", "I beg your pardon?"], ans: "Say again!" },
+        { q: "ถ้าได้ยินไม่ชัด ควรพูดว่า?", choices: ["Sorry, what did you say?", "I don't hear.", "You speak too soft."], ans: "Sorry, what did you say?" },
+        { q: "คำว่า 'Repeat' แปลว่า?", choices: ["พูดซ้ำ", "พูดช้าๆ", "แปลความหมาย"], ans: "พูดซ้ำ" },
+        { q: "คำว่า 'Slowly' แปลว่า?", choices: ["ดังๆ", "ช้าๆ / ช้าลง", "เร็วๆ"], ans: "ช้าๆ / ช้าลง" },
+        { q: "ถ้าครูใช้คำศัพท์ยากๆ เราควรทำอย่างไร?", choices: ["แกล้งทำเป็นเข้าใจ", "ถามความหมาย", "นอนหลับ"], ans: "ถามความหมาย" },
+        { q: "ประโยค 'I don't understand.' ใช้เมื่อไหร่?", choices: ["เมื่อไม่เข้าใจเนื้อหา", "เมื่อหิวข้าว", "เมื่ออยากเข้าห้องน้ำ"], ans: "เมื่อไม่เข้าใจเนื้อหา" },
+        { q: "การเงียบ (Silence) เมื่อไม่เข้าใจ ส่งผลเสียอย่างไร?", choices: ["ทำให้เราฉลาดขึ้น", "ทำให้เราเรียนไม่รู้เรื่อง", "ทำให้ครูดีใจ"], ans: "ทำให้เราเรียนไม่รู้เรื่อง" },
+        { q: "ถ้าจะถามว่า 'คำนี้อ่านว่าอะไร' ควรใช้?", choices: ["How do you pronounce this?", "How do you spell this?", "What is this?"], ans: "How do you pronounce this?" },
+        { q: "ประโยค 'Sorry, I missed that.' มีความหมายใกล้เคียงกับ?", choices: ["I didn't hear/understand.", "I miss you.", "I am late."], ans: "I didn't hear/understand." },
+        { q: "คำว่า 'Spell' เกี่ยวข้องกับอะไร?", choices: ["การออกเสียง", "การสะกดคำ (ตัวอักษร)", "ความหมาย"], ans: "การสะกดคำ (ตัวอักษร)" },
+        { q: "ถ้าครูอธิบายยาวเหยียด แล้วเรางง ควรพูดว่า?", choices: ["Please explain again.", "You talk too much.", "I am boring."], ans: "Please explain again." },
+        { q: "ข้อใดคือมารยาทที่ดีในการขัดจังหวะครูเพื่อถาม?", choices: ["ตะโกนแทรกทันที", "ยกมือและพูด 'Excuse me' หรือ 'Sorry'", "เดินออกไปหน้าห้อง"], ans: "ยกมือและพูด 'Excuse me' หรือ 'Sorry'" },
+        { q: "ถ้าต้องการให้ครูยกตัวอย่าง ควรพูดว่า?", choices: ["Give me example.", "Can you give an example, please?", "Show me."], ans: "Can you give an example, please?" },
+        { q: "Survival English สำคัญกับใครมากที่สุด?", choices: ["นักเรียนที่พื้นฐานไม่แน่น", "ครูฝรั่ง", "ภารโรง"], ans: "นักเรียนที่พื้นฐานไม่แน่น" },
+        { q: "ประโยค 'What do you mean?' ใช้ถามเพื่อ?", choices: ["ถามหาความหมาย/เจตนา", "ถามชื่อ", "ถามเวลา"], ans: "ถามหาความหมาย/เจตนา" },
+        { q: "การถามในห้องเรียนเป็นเรื่องน่าอายหรือไม่?", choices: ["น่าอายมาก", "ไม่น่าอาย มันคือการเรียนรู้", "ควรเก็บไปถามที่บ้าน"], ans: "ไม่น่าอาย มันคือการเรียนรู้" }
+    ];
+
+    // --- CONTENT SLIDES ---
+    const baseSlides = [
+        // 0. Intro
+        { type: "intro", title: "Welcome to Survival Camp ⛺", text: "ยินดีต้อนรับสู่ค่าย Survival English!\n\nเป้าหมายของหน่วยนี้คือ: \"เอาตัวรอดในห้องเรียน\"\nเมื่อไม่เข้าใจครูฝรั่ง... ห้ามเงียบ! (Don't be silent)\n\nเราจะมาฝึกอาวุธลับ (ประโยคเด็ด) ไว้ใช้ยามฉุกเฉินกันนะคะ!" },
+        
+        // --- Theory 1: Don't Understand ---
+        { type: "read", title: "Kit 1: ไม่เข้าใจ (Confusion) 😵", html: `
+            <div class="kit-card">
+                <span class="kit-title">เมื่อเราไม่เข้าใจเนื้อหา</span>
+                ใช้ประโยคเหล่านี้เพื่อบอกครูตรงๆ:
+                <br><br>
+                <span class="example-text">"Sorry, I don't understand." (ขอโทษค่ะ ไม่เข้าใจ)</span>
+                <span class="example-text">"Sorry, I don't get it." (ไม่เก็ทเลยค่ะครู)</span>
+                <br>
+                <b>กฎเหล็ก:</b> ห้ามเงียบ! การเงียบ = ไม่ได้เรียนรู้อะไรเลย
+            </div>` 
+        },
+
+        // --- Theory 2: Repetition & Speed ---
+        { type: "read", title: "Kit 2: ฟังไม่ทัน (Speed & Repeat) 🐌", html: `
+            <div class="kit-card">
+                <span class="kit-title">เมื่อครูพูดเร็ว หรือฟังไม่ชัด</span>
+                อย่าปล่อยผ่าน! ขอให้ครูช่วยได้:
+                <br><br>
+                <span class="example-text">"Can you repeat that, please?" (พูดซ้ำได้ไหมคะ?)</span>
+                <span class="example-text">"Can you speak more slowly?" (พูดช้าลงหน่อยได้ไหมคะ?)</span>
+                <br>
+                <b>Tip:</b> ใส่คำว่า 'Please' เสมอเพื่อความสุภาพ
+            </div>` 
+        },
+
+        // --- Game 1: SOS Match ---
+        { type: "match-game", title: "Game: SOS Match 🆘", 
+          q: "สถานการณ์: ครูพูดรัวเป็นไฟแลบ 🔥 คุณฟังไม่ทันเลย!",
+          options: ["What does it mean?", "Can you speak more slowly?", "How do you spell it?"],
+          ans: "Can you speak more slowly?",
+          feedback: "ถูกต้อง! เจอไฟแลบต้องขอให้ Slow down (พูดช้าลง)" 
+        },
+
+        // --- Theory 3: Meaning & Spelling ---
+        { type: "read", title: "Kit 3: ศัพท์ยาก (Vocab) 📖", html: `
+            <div class="kit-card">
+                <span class="kit-title">เมื่อเจอคำศัพท์ที่ไม่รู้เรื่อง</span>
+                ถามความหมายหรือตัวสะกดได้เลย:
+                <br><br>
+                <span class="example-text">"What does 'Faculty' mean?" (คำว่า Faculty แปลว่าอะไร?)</span>
+                <span class="example-text">"How do you spell 'Assignment'?" (สะกดยังไงคะ?)</span>
+                <span class="example-text">"How do you say 'คณะ' in English?" (ถามกลับกัน)</span>
+            </div>` 
+        },
+
+        // --- Game 2: The Interrupter ---
+        { type: "interrupter-game", title: "Game: The Interrupter ✋", 
+          desc: "จำลองสถานการณ์: ครูจอมงงกำลังสอนอยู่ เลือกวิธียกมือถามให้ถูกต้อง!",
+          scenario: "Teacher: \"Today we will study the *photosynthesis* process.\"",
+          context: "(คุณไม่รู้ว่าคำว่า photosynthesis แปลว่าอะไร)",
+          options: ["Can you repeat?", "What does 'photosynthesis' mean?", "Speak slowly please."],
+          ans: "What does 'photosynthesis' mean?"
+        },
+
+        // --- Summary ---
+        { type: "read", title: "Campfire Summary 🔥", html: `
+            <p>สรุปอุปกรณ์ยังชีพ (Survival Phrases):</p>
+            <ul style="line-height:1.8; background:rgba(0,0,0,0.3); padding:15px; border-radius:5px;">
+                <li>❌ ไม่เข้าใจ: <b>I don't understand.</b></li>
+                <li>🔄 ฟังไม่ทัน: <b>Can you repeat?</b></li>
+                <li>🐢 พูดเร็วไป: <b>Speak slowly, please.</b></li>
+                <li>❓ ไม่รู้ศัพท์: <b>What does it mean?</b></li>
+                <li>🔤 สะกดไง: <b>How do you spell it?</b></li>
+            </ul>
+            <p style="text-align:center; font-weight:bold; color:var(--highlight);">พร้อมสอบแล้วหรือยัง Cadet?</p>`
+        },
+
+        // --- FINAL QUIZ ---
+        { type: "quiz-intro", title: "Final Mission 🎯", html: `<div style="text-align:center; font-size:4em; margin-bottom:20px;">🎖️</div><p><b>แบบทดสอบเอาตัวรอด (10 ข้อ)</b></p><p>ระบบจะสุ่มโจทย์ 10 ข้อจากคลัง</p><p style="color:var(--accent); font-weight:bold; background:rgba(0,0,0,0.2); padding:10px; border-radius:5px;">ภารกิจ: ต้องได้ 10/10 คะแนนเต็มเท่านั้น!</p>` }
+    ];
+
+    let currentSessionSlides = []; 
+
+    // --- UTILS ---
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function generateQuizSet() {
+        const shuffledPool = shuffleArray([...questionPool]);
+        const selectedQuestions = shuffledPool.slice(0, 10);
+        return selectedQuestions.map(qObj => {
+            let opts = shuffleArray([...qObj.choices]);
+            const correctIdx = opts.indexOf(qObj.ans);
+            return { type: "quiz", q: qObj.q, options: opts, ans: correctIdx };
+        });
+    }
+
+    // --- LOGIC ---
+    function checkLogin() {
+        const id = document.getElementById('inputID').value.trim();
+        if (students[id]) {
+            currentUser = students[id];
+            currentUser.id = id;
+            document.getElementById('userDisplay').innerText = `Cadet: ${currentUser.name}`;
+            
+            // Hide login, show footer
+            document.getElementById('screen-login').style.display = 'none';
+            document.getElementById('screen-login').classList.remove('active');
+            document.getElementById('footerBar').style.display = 'flex'; 
+            
+            const randomQuizzes = generateQuizSet();
+            currentSessionSlides = [...baseSlides, ...randomQuizzes];
+            slideIndex = 0;
+            renderSlide();
+        } else { alert("⚠️ Unknown ID. Access Denied."); }
+    }
+
+    function renderSlide() {
+        document.getElementById('screen-lesson').style.display = "none";
+        document.getElementById('screen-result').style.display = "none";
+
+        if (slideIndex >= currentSessionSlides.length) { showResult(); return; }
+
+        const s = currentSessionSlides[slideIndex];
+        const screen = document.getElementById('screen-lesson');
+        screen.style.display = "flex"; 
+        
+        // Update Progress
+        const percent = ((slideIndex + 1) / currentSessionSlides.length) * 100;
+        document.getElementById('progressBar').style.width = percent + '%';
+
+        // Clear timer
+        if(navTimer) clearInterval(navTimer);
+
+        if (s.type === 'quiz-intro') quizScore = 0;
+
+        let html = `<h2>${s.title || "Mission " + (slideIndex - baseSlides.length + 1)}</h2>`;
+
+        // Render content
+        if (s.type === 'intro') {
+            html += `<p style="white-space: pre-line; text-align:center;">${s.text}</p>`;
+            lockNavigation(5);
+        }
+        else if (s.type === 'read' || s.type === 'quiz-intro') {
+            html += `${s.html}`;
+            if(s.type === 'read') lockNavigation(5);
+        }
+        else if (s.type === 'match-game') {
+            html += `<div class="kit-card"><span class="kit-title">🚨 Emergency Situation:</span>${s.q}</div>
+                     <p>เลือกอุปกรณ์ช่วยชีวิต (ประโยค) ที่ถูกต้อง:</p>
+                     <div class="match-container" id="match-opts"></div>`;
+        }
+        else if (s.type === 'interrupter-game') {
+            html += `<div class="teacher-box">${s.scenario}<br><small style="color:#78909c">${s.context}</small></div>
+                     <p>นักเรียนจะยกมือถามว่าอย่างไรดี?</p>
+                     <div class="action-grid" id="action-opts"></div>`;
+        }
+        else if (s.type === 'quiz') {
+            html += `<div class="kit-card" style="font-size:1.1em;">${s.q}</div><div id="quiz-options"></div>`;
+        }
+
+        screen.innerHTML = `<div style="width:100%;">${html}</div>`;
+
+        // Footer Button Logic
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        // Hide back button on first slide and quiz mode
+        if (slideIndex === 0 || s.type === 'quiz') {
+            backBtn.style.display = 'none';
+        } else {
+            backBtn.style.display = 'block';
+        }
+
+        if(s.type === 'match-game' || s.type === 'interrupter-game') {
+            nextBtn.disabled = true; 
+            nextBtn.style.opacity = "0.5";
+            nextBtn.innerText = "เล่นให้ผ่านก่อน";
+        } else if (s.type === 'quiz') {
+            nextBtn.style.display = 'none'; 
+        } else {
+            nextBtn.style.display = 'block';
+        }
+
+        // Init Games
+        if (s.type === 'match-game') initMatchGame(s);
+        if (s.type === 'interrupter-game') initInterrupterGame(s);
+        if (s.type === 'quiz') initQuiz(s);
+    }
+
+    // --- LOCK SYSTEM ---
+    function lockNavigation(seconds) {
+        const btn = document.getElementById('nextBtn');
+        if(!btn) return;
+        
+        btn.disabled = true; 
+        btn.style.opacity = "0.5";
+        let timeLeft = seconds;
+        
+        btn.innerText = `อ่านก่อน... (${timeLeft})`;
+        
+        navTimer = setInterval(() => {
+            timeLeft--;
+            btn.innerText = `อ่านก่อน... (${timeLeft})`;
+            if(timeLeft <= 0) {
+                clearInterval(navTimer);
+                btn.disabled = false; 
+                btn.style.opacity = "1";
+                btn.innerText = "ไปต่อ ❯";
+            }
+        }, 1000);
+    }
+
+    function unlockGameBtn() {
+        const btn = document.getElementById('nextBtn');
+        if(btn) {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            btn.innerText = "ไปต่อ ❯";
+        }
+    }
+
+    function prevSlide() { 
+        if(navTimer) clearInterval(navTimer);
+        if(slideIndex > 0) { slideIndex--; renderSlide(); }
+    }
+    
+    function nextSlide() { 
+        if(navTimer) clearInterval(navTimer);
+        slideIndex++; renderSlide(); 
+    }
+
+    // --- GAME LOGIC ---
+    
+    // 1. SOS Match Game
+    function initMatchGame(s) {
+        const area = document.getElementById('match-opts');
+        let choices = shuffleArray([...s.options]);
+        choices.forEach(txt => {
+            let btn = document.createElement('div');
+            btn.className = 'match-item'; btn.innerText = txt;
+            btn.onclick = () => {
+                if (txt === s.ans) { 
+                    btn.style.background = "#388e3c"; btn.style.borderColor = "#66bb6a";
+                    alert(s.feedback || `✅ ถูกต้องค่ะ! ปลอดภัยแล้ว`); 
+                    unlockGameBtn();
+                }
+                else { 
+                    btn.style.background = "#d32f2f"; btn.style.borderColor = "#ef5350";
+                    alert("❌ ยังไม่ใช่นะ ลองใหม่นะคะ"); 
+                }
+            };
+            area.appendChild(btn);
+        });
+    }
+
+    // 2. Interrupter Game
+    function initInterrupterGame(s) {
+        const area = document.getElementById('action-opts');
+        let choices = shuffleArray([...s.options]);
+        choices.forEach(txt => {
+            let btn = document.createElement('div');
+            btn.className = 'action-btn'; btn.innerText = "✋ " + txt;
+            btn.onclick = () => {
+                if (txt === s.ans) { 
+                    btn.style.background = "#fbc02d"; btn.style.color = "#000";
+                    alert(`✅ ถูกต้อง! ถามตรงจุดมากเลยค่ะ`); 
+                    unlockGameBtn();
+                }
+                else { 
+                    alert("❌ ถามแบบนั้นยังไม่ตรงกับปัญหานะคะ ลองใหม่นะ"); 
+                }
+            };
+            area.appendChild(btn);
+        });
+    }
+
+    // 3. Quiz (No Instant Feedback)
+    function initQuiz(s) {
+        const area = document.getElementById('quiz-options');
+        s.options.forEach((opt, idx) => {
+            let btn = document.createElement('div');
+            btn.className = 'quiz-option'; btn.innerText = opt;
+            btn.onclick = () => {
+                const all = document.querySelectorAll('.quiz-option'); 
+                all.forEach(b => b.classList.add('locked')); 
+                
+                btn.classList.add('selected'); // Just highlight selection
+                
+                if (idx === s.ans) { 
+                    quizScore++; 
+                }
+                
+                setTimeout(() => nextSlide(), 800); 
+            };
+            area.appendChild(btn);
+        });
+    }
+
+    function showResult() {
+        document.getElementById('screen-lesson').style.display = "none";
+        document.getElementById('footerBar').style.display = "none";
+        const resScreen = document.getElementById('screen-result');
+        resScreen.style.display = "flex";
+        const passed = (quizScore === 10);
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('th-TH');
+        const refCode = "U6-" + Math.random().toString(36).substr(2, 6).toUpperCase();
+
+        if (passed) {
+            resScreen.innerHTML = `
+                <h2 style="color:var(--highlight); border-bottom:none;">SURVIVED! 🏆</h2>
+                <div class="cert-card">
+                    <div class="cert-content">
+                        <div style="font-family:'Black Ops One'; color:var(--accent); font-size:1.5em; margin-bottom:10px;">SURVIVAL EXPERT</div>
+                        <p style="color:#cfd8dc; font-size:0.8em;">CERTIFICATE OF COMPLETION</p>
+                        <div style="font-size:1.8em; font-weight:bold; color:var(--text-main); margin:15px 0; font-family:'Sarabun';">${currentUser.name}</div>
+                        <p style="color:#90a4ae;">${currentUser.class} | No. ${currentUser.no}</p>
+                        <div style="font-size:3em; font-weight:bold; color:var(--highlight); margin:15px 0;">10/10</div>
+                        <div class="stamp">PASSED</div>
+                        <div style="margin-top:20px; font-size:0.8em; color:#546e7a;">Date: ${dateStr} | Ref: ${refCode}</div>
+                    </div>
+                </div>
+                <p style="margin-top:20px; font-size:0.9em; color:#90a4ae;">📸 Capture this screen for submission</p>
+                <button class="btn" style="background:#546e7a; color:white; width:100%; margin-top:10px;" onclick="location.reload()">LEAVE CAMP</button>
+            `;
+        } else {
+            resScreen.innerHTML = `
+                <div style="text-align:center; padding:40px; background:#263238; border:2px dashed var(--danger); border-radius:15px; width:100%;">
+                    <div style="font-size:4em;">☠️</div>
+                    <h2 style="color:var(--danger); border-bottom:none;">Mission Failed</h2>
+                    <p style="font-size:1.4em; font-weight:bold; color:#fff;">Score: ${quizScore}/10</p>
+                    <p style="color:#b0bec5;">คุณยังไม่รอด! ต้องได้ 10 เต็มเท่านั้น<br>ลองใหม่นะคะ</p>
+                    <button class="btn btn-next" onclick="restartQuiz()" style="width:100%;">TRY AGAIN ↺</button>
+                </div>
+            `;
+        }
+    }
+
+    function restartQuiz() {
+        quizScore = 0;
+        const newQuizzes = generateQuizSet();
+        currentSessionSlides = [...baseSlides, ...newQuizzes];
+        slideIndex = 0; 
+        document.getElementById('footerBar').style.display = "flex";
+        renderSlide();
+    }
+
+    function adminReset() {
+        const targetSecret = "UGFsb2xpaXo="; 
+        let input = prompt("🔐 ADMIN RESET:");
+        try {
+            if (input && btoa(input) === targetSecret) { localStorage.clear(); alert("✅ RESET COMPLETE"); location.reload(); }
+            else if (input) { alert("❌ WRONG PASSCODE"); }
+        } catch(e) { alert("❌ ERROR"); }
+    }
+</script>
+
+</body>
+</html>
